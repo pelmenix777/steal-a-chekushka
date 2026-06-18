@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b57ke5gblmuma"]
+
+[ext_resource type="Script" uid="uid://eoehxecrqyrr" path="res://Scripts/Player/money_earn_script.gd" id="1_jduht"]
+[ext_resource type="Texture2D" uid="uid://c4xy8h61wb418" path="res://Sprites/Mell/idle.png" id="1_rynae"]
+[ext_resource type="Script" uid="uid://cxh6bqwyxushp" path="res://Scripts/Player/sprite_anim_handler_script.gd" id="2_bs3fy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jduht"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rynae")
+}],
+"loop": true,
+"name": &"clicker_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bs3fy"]
+size = Vector2(482, 466)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=892794907]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2088530670]
+sprite_frames = SubResource("SpriteFrames_jduht")
+animation = &"clicker_idle"
+script = ExtResource("2_bs3fy")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=784294058]
+shape = SubResource("RectangleShape2D_bs3fy")
+
+[node name="Button" type="Button" parent="." unique_id=185574617]
+offset_left = -241.0
+offset_top = -233.0
+offset_right = 241.0
+offset_bottom = 233.0
+flat = true
+script = ExtResource("1_jduht")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

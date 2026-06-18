@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://lqjrmead7e40"]
+
+[ext_resource type="Script" uid="uid://buuisisjfcl6x" path="res://Scripts/UI/settings_overlay_script.gd" id="1_dx70x"]
+
+[node name="Control" type="Control" unique_id=1159970332]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dx70x")
+
+[node name="SettingsButton" type="Button" parent="." unique_id=2023734227]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 14.0
+offset_right = 629.0
+offset_bottom = 94.0
+
+[node name="SettingsPanel" type="Panel" parent="." unique_id=1171198790]
+z_index = 2
+layout_mode = 0
+offset_left = 19.0
+offset_top = 110.0
+offset_right = 629.0
+offset_bottom = 1043.0
+
+[node name="Label" type="Label" parent="SettingsPanel" unique_id=2111378153]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 607.0
+offset_bottom = 104.0
+theme_override_font_sizes/font_size = 73
+text = "Настройки"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LayoutFrame" type="VBoxContainer" parent="SettingsPanel" unique_id=184997152]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 106.0
+offset_right = 570.0
+offset_bottom = 769.0
+theme_override_constants/separation = 20
+
+[node name="PassiveButton" type="Button" parent="SettingsPanel/LayoutFrame" unique_id=1295661670]
+layout_mode = 2
+theme_override_font_sizes/font_size = 41
+text = "сброс всех данных
+ (ПЕРЕЗАПУСК)"
+
+[connection signal="pressed" from="SettingsButton" to="." method="_on_panel_toggle_pressed"]

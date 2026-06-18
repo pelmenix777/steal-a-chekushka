@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://7ge7f5316nb4"]
+
+[ext_resource type="PackedScene" uid="uid://b57ke5gblmuma" path="res://Scenes/Game/mell_scene.tscn" id="1_mct44"]
+[ext_resource type="PackedScene" uid="uid://b5pydumobov6" path="res://Scenes/UI/Elements/money_counter_element.tscn" id="2_5vxhq"]
+[ext_resource type="PackedScene" uid="uid://dqley0bidq6pj" path="res://Scenes/UI/Elements/multiplier_display_element.tscn" id="3_loglf"]
+[ext_resource type="PackedScene" uid="uid://c5j2ojuhg74ys" path="res://Scenes/UI/shop_overlay_scene.tscn" id="4_l2bl5"]
+[ext_resource type="PackedScene" uid="uid://lqjrmead7e40" path="res://Scenes/UI/settings_overlay_scene.tscn" id="5_m2yaf"]
+
+[node name="Node2D" type="Node2D" unique_id=1566320745]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=677280559]
+
+[node name="CharacterBody2D" parent="." unique_id=892794907 instance=ExtResource("1_mct44")]
+position = Vector2(0, 1)
+
+[node name="MoneyCounter" parent="." unique_id=1494652588 instance=ExtResource("2_5vxhq")]
+offset_left = -302.0
+offset_top = -469.0
+offset_right = -302.0
+offset_bottom = -469.0
+
+[node name="MultiplierDisplay" parent="." unique_id=1373152504 instance=ExtResource("3_loglf")]
+offset_left = -296.0
+offset_top = 269.0
+offset_right = -296.0
+offset_bottom = 269.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ShopOverlay" parent="." unique_id=1159970332 instance=ExtResource("4_l2bl5")]
+offset_left = -325.0
+offset_top = -575.0
+offset_right = -325.0
+offset_bottom = -575.0
+
+[node name="Control" parent="." unique_id=265351655 instance=ExtResource("5_m2yaf")]
+offset_left = -323.0
+offset_top = -575.0
+offset_right = -323.0
+offset_bottom = -575.0

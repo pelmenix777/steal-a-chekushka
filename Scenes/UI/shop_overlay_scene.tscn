@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://c5j2ojuhg74ys"]
+
+[ext_resource type="Script" uid="uid://b8w4iubsougsb" path="res://Scripts/UI/shop_overlay_script.gd" id="1_0yjdq"]
+[ext_resource type="Texture2D" uid="uid://cvukc5wc2pcv6" path="res://icon.svg" id="2_xq4ns"]
+
+[node name="Control" type="Control" unique_id=1159970332]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0yjdq")
+
+[node name="ShopButton" type="Button" parent="." unique_id=2023734227]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 101.0
+offset_bottom = 94.0
+
+[node name="ShopPanel" type="Panel" parent="." unique_id=1171198790]
+z_index = 2
+layout_mode = 0
+offset_left = 19.0
+offset_top = 110.0
+offset_right = 629.0
+offset_bottom = 1043.0
+
+[node name="Label" type="Label" parent="ShopPanel" unique_id=2111378153]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 607.0
+offset_bottom = 208.0
+theme_override_font_sizes/font_size = 73
+text = "Магазин
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MultiplierFrame" type="VBoxContainer" parent="ShopPanel" unique_id=184997152]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 106.0
+offset_right = 570.0
+offset_bottom = 769.0
+theme_override_constants/separation = 20
+
+[node name="ClickButton" type="Button" parent="ShopPanel/MultiplierFrame" unique_id=1425571112]
+layout_mode = 2
+theme_override_font_sizes/font_size = 41
+text = "доход от клика (10$)"
+
+[node name="PassiveButton" type="Button" parent="ShopPanel/MultiplierFrame" unique_id=1295661670]
+layout_mode = 2
+theme_override_font_sizes/font_size = 41
+text = "пассивный доход (10$)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ShopPanel" unique_id=228278774]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 782.0
+offset_right = 598.0
+offset_bottom = 918.0
+theme_override_constants/separation = 87
+
+[node name="MultiplierTabButton" type="Button" parent="ShopPanel/HBoxContainer" unique_id=742291935]
+layout_mode = 2
+icon = ExtResource("2_xq4ns")
+
+[node name="Button2" type="Button" parent="ShopPanel/HBoxContainer" unique_id=1601396226]
+layout_mode = 2
+icon = ExtResource("2_xq4ns")
+
+[node name="Button3" type="Button" parent="ShopPanel/HBoxContainer" unique_id=1655546616]
+layout_mode = 2
+icon = ExtResource("2_xq4ns")
+
+[connection signal="pressed" from="ShopButton" to="." method="_on_panel_toggle_pressed"]
+[connection signal="pressed" from="ShopPanel/MultiplierFrame/ClickButton" to="." method="_on_click_button_pressed"]
+[connection signal="pressed" from="ShopPanel/MultiplierFrame/PassiveButton" to="." method="_on_passive_button_pressed"]

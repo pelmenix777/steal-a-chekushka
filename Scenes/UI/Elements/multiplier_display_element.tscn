@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dqley0bidq6pj"]
+
+[ext_resource type="Texture2D" uid="uid://uudwfi7y7och" path="res://Sprites/UI/Icons/timer.svg" id="1_npyx0"]
+[ext_resource type="Script" uid="uid://derognxs111cc" path="res://Scripts/UI/multiplier_display_script.gd" id="1_oubdl"]
+[ext_resource type="Texture2D" uid="uid://xtsymobifx7c" path="res://Sprites/UI/Icons/mouse_click.svg" id="2_oubdl"]
+
+[node name="Control" type="Control" unique_id=1373152504]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oubdl")
+
+[node name="PassiveSprite" type="Sprite2D" parent="." unique_id=1741179868]
+position = Vector2(35.609528, 98.79384)
+scale = Vector2(0.39981318, 0.3998131)
+texture = ExtResource("1_npyx0")
+
+[node name="ClickMultiplierLabel" type="Label" parent="." unique_id=1441814397]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 33
+text = "доход за клик - 1$"
+vertical_alignment = 1
+
+[node name="ClickSprite" type="Sprite2D" parent="." unique_id=317430324]
+position = Vector2(28.375, 32.606647)
+scale = Vector2(0.5252293, 0.5252294)
+texture = ExtResource("2_oubdl")
+
+[node name="PassiveMultiplierLabel" type="Label" parent="." unique_id=1256140990]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 70.0
+offset_right = 542.0
+offset_bottom = 123.0
+theme_override_font_sizes/font_size = 33
+text = "пассивный доход - 1/сек"
+vertical_alignment = 1
