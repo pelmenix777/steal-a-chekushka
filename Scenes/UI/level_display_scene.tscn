@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://yek6n41nj14u"]
+
+[ext_resource type="FontFile" uid="uid://drxjg84outitf" path="res://Fonts/Shonen/Shonen Bold  (Namikus).otf" id="1_bwbwa"]
+[ext_resource type="Script" uid="uid://em22suc2w86w" path="res://Scripts/UI/level_display_script.gd" id="1_df4yh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwbwa"]
+bg_color = Color(0, 0.6392157, 0.9372549, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wgs71"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5e7x4"]
+bg_color = Color(4.6205523e-06, 0.6397333, 0.93895704, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[node name="Control" type="Control" unique_id=2085800390]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1080.0
+offset_bottom = -2400.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_df4yh")
+
+[node name="Background" type="Panel" parent="." unique_id=1253304366]
+layout_mode = 0
+offset_right = 102.0
+offset_bottom = 102.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bwbwa")
+
+[node name="LevelLabel" type="Label" parent="." unique_id=680774045]
+layout_mode = 0
+offset_right = 102.0
+offset_bottom = 102.0
+theme_override_fonts/font = ExtResource("1_bwbwa")
+theme_override_font_sizes/font_size = 43
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExpLabel" type="Label" parent="." unique_id=240155009]
+layout_mode = 0
+offset_left = -338.0
+offset_top = 139.5
+offset_right = 97.0
+offset_bottom = 184.5
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_bwbwa")
+theme_override_font_sizes/font_size = 54
+text = "9999/999xp"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ExpFillBar" type="ProgressBar" parent="." unique_id=1096371774]
+layout_mode = 0
+offset_left = -336.0
+offset_top = 28.0
+offset_right = -13.0
+offset_bottom = 77.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_wgs71")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5e7x4")
+rounded = true
+fill_mode = 1
+show_percentage = false

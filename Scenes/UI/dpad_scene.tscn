@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://ch6xue531utso"]
+
+[ext_resource type="Script" uid="uid://d0hjuurc5c0kv" path="res://Scripts/UI/dpad_script.gd" id="1_g4gl6"]
+[ext_resource type="Shader" uid="uid://dyxce3oydwb3l" path="res://Shaders/outline_shader2.gdshader" id="1_kyoct"]
+[ext_resource type="Texture2D" uid="uid://513bpe8dtug1" path="res://Sprites/UI/Arrows/arrow-up-left-svgrepo-com.svg" id="3_rbe8u"]
+[ext_resource type="Texture2D" uid="uid://dbfu7ow0vfny4" path="res://Sprites/UI/Arrows/arrow-up-svgrepo-com.svg" id="4_jnmtj"]
+[ext_resource type="Texture2D" uid="uid://cqnjpd2yep846" path="res://Sprites/UI/Arrows/arrow-up-right-svgrepo-com.svg" id="5_2fsun"]
+[ext_resource type="Texture2D" uid="uid://dtq25kfi0vbwe" path="res://Sprites/UI/Arrows/arrow-left-svgrepo-com.svg" id="6_ydb77"]
+[ext_resource type="Texture2D" uid="uid://bnch77nptnw1a" path="res://Sprites/UI/Arrows/dot-svgrepo-com.svg" id="7_t8tkf"]
+[ext_resource type="Texture2D" uid="uid://dab3h4cxcc3s0" path="res://Sprites/UI/Arrows/arrow-right-svgrepo-com.svg" id="8_mbxs3"]
+[ext_resource type="Texture2D" uid="uid://dlpoix3rovj2p" path="res://Sprites/UI/Arrows/arrow-down-left-svgrepo-com.svg" id="9_bg8la"]
+[ext_resource type="Texture2D" uid="uid://rmdtbh1t3x13" path="res://Sprites/UI/Arrows/arrow-down-svgrepo-com.svg" id="10_2s1y7"]
+[ext_resource type="Texture2D" uid="uid://bwp5m366tn4ub" path="res://Sprites/UI/Arrows/arrow-down-right-svgrepo-com.svg" id="11_nvpjp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+shader = ExtResource("1_kyoct")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 20.0
+shader_parameter/smoothness = 16
+shader_parameter/aa_threshold = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kyoct"]
+shader = ExtResource("1_kyoct")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 11.5
+shader_parameter/smoothness = 8
+shader_parameter/aa_threshold = 0.10000000405148
+
+[node name="DPad" type="Control" unique_id=1434982545]
+z_index = 2
+material = SubResource("ShaderMaterial_yf5fn")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.025001526
+offset_right = 120.025024
+offset_bottom = -1200.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_g4gl6")
+
+[node name="Up" type="TouchScreenButton" parent="." unique_id=1760196756]
+z_index = 2
+material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(400.00003, 0)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_jnmtj")
+passby_press = true
+action = "W"
+
+[node name="Down" type="TouchScreenButton" parent="." unique_id=1801492285]
+z_index = 2
+material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(400.00003, 800.0001)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("10_2s1y7")
+passby_press = true
+action = "S"
+
+[node name="Left" type="TouchScreenButton" parent="." unique_id=56553699]
+z_index = 2
+material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(0, 400.00006)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("6_ydb77")
+passby_press = true
+action = "A"
+
+[node name="Right" type="TouchScreenButton" parent="." unique_id=280550850]
+z_index = 2
+material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(800.00006, 400.00003)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("8_mbxs3")
+passby_press = true
+action = "D"
+
+[node name="UpLeft" type="TouchScreenButton" parent="." unique_id=791227961]
+z_index = 2
+material = SubResource("ShaderMaterial_yf5fn")
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_rbe8u")
+passby_press = true
+
+[node name="UpRight" type="TouchScreenButton" parent="." unique_id=1928920611]
+z_index = 2
+material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(800, 0)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("5_2fsun")
+passby_press = true
+
+[node name="DownLeft" type="TouchScreenButton" parent="." unique_id=534956205]
+z_index = 2
+material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(0, 800)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("9_bg8la")
+passby_press = true
+
+[node name="DownRight" type="TouchScreenButton" parent="." unique_id=1234547722]
+z_index = 2
+material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(800, 800)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("11_nvpjp")
+passby_press = true
+
+[node name="Center" type="TouchScreenButton" parent="." unique_id=1691554131]
+z_index = 2
+material = SubResource("ShaderMaterial_kyoct")
+position = Vector2(400.2223, 400.00003)
+scale = Vector2(0.89285713, 0.89285713)
+texture_normal = ExtResource("7_t8tkf")
+
+[connection signal="pressed" from="Center" to="." method="_on_center_pressed"]

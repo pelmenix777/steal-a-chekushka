@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dtxctboyccrt7"]
+
+[ext_resource type="Texture2D" uid="uid://bnjsi2j1corxp" path="res://Sprites/UI/hand-svgrepo-com.svg" id="1_cq1rw"]
+[ext_resource type="Script" uid="uid://cm2ot2w3h5vtj" path="res://Scripts/UI/players_buttons_script.gd" id="1_dmlui"]
+[ext_resource type="Shader" uid="uid://djrukl7wf2nat" path="res://Shaders/outline_shader3.gdshader" id="1_uw6ga"]
+[ext_resource type="PackedScene" uid="uid://cf10b28ks0hg2" path="res://Scenes/UI/chekushka_ability_button_scene.tscn" id="4_buhro"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uw6ga"]
+shader = ExtResource("1_uw6ga")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 20.0
+shader_parameter/smoothness = 32
+shader_parameter/aa_threshold = 0.1
+
+[node name="Control" type="Control" unique_id=210594017]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dmlui")
+
+[node name="PickupButton" type="TouchScreenButton" parent="." unique_id=254695711]
+z_index = 2
+material = SubResource("ShaderMaterial_uw6ga")
+scale = Vector2(0.23, 0.23)
+texture_normal = ExtResource("1_cq1rw")
+
+[node name="Panel" parent="." unique_id=86838546 instance=ExtResource("4_buhro")]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 236.0
+offset_right = 201.0
+offset_bottom = 436.0
+
+[connection signal="pressed" from="PickupButton" to="." method="_on_pickup_button_pressed"]

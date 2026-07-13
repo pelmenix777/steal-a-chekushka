@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dvpd7dk7s1slt"]
+
+[ext_resource type="Script" uid="uid://bm7wieu7rasnt" path="res://Scripts/Game/Chekushkas/shield_chekushka_script.gd" id="1_whl47"]
+[ext_resource type="Texture2D" uid="uid://c7qtl3qjys6i7" path="res://Sprites/Game/Chekushkas/shield_chekushka.png" id="2_c5vty"]
+
+[node name="Chekushka" type="Node2D" unique_id=746877368 node_paths=PackedStringArray("icon")]
+script = ExtResource("1_whl47")
+display_name = "Защитная чекушка"
+usages = 2
+icon = NodePath("TextureRect")
+accent_color = Color(0.17168674, 0.4039696, 1, 1)
+metadata/_custom_type_script = "uid://cmyoy8g6du33h"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1104760277]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_c5vty")

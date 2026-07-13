@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cf10b28ks0hg2"]
+
+[ext_resource type="Script" uid="uid://be83ur3dcg4b5" path="res://Scripts/UI/chekushka_ability_button_script.gd" id="1_i1vii"]
+[ext_resource type="FontFile" uid="uid://drxjg84outitf" path="res://Fonts/Shonen/Shonen Bold  (Namikus).otf" id="2_i1vii"]
+[ext_resource type="Texture2D" uid="uid://dq4x6p5a38qxu" path="res://Sprites/Game/Chekushkas/chekushka.png" id="2_w4b65"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+corner_detail = 20
+
+[sub_resource type="Gradient" id="Gradient_i1vii"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w4b65"]
+gradient = SubResource("Gradient_i1vii")
+
+[node name="Panel" type="Panel" unique_id=86838546]
+offset_right = 200.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+script = ExtResource("1_i1vii")
+
+[node name="Texture" type="TextureRect" parent="." unique_id=1587085295]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 12.000001
+offset_right = 1097.0
+offset_bottom = 1092.0
+scale = Vector2(0.155, 0.155)
+texture = ExtResource("2_w4b65")
+
+[node name="CounterPanel" type="Panel" parent="." unique_id=932700189]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 149.0
+offset_right = 217.0
+offset_bottom = 222.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="Counter" type="Label" parent="CounterPanel" unique_id=469306640]
+layout_mode = 0
+offset_right = 73.0
+offset_bottom = 73.0
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("2_i1vii")
+theme_override_font_sizes/font_size = 45
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="TouchScreenButton" parent="." unique_id=1853225829]
+position = Vector2(0.3999958, 0)
+scale = Vector2(0.7796875, 200.00002)
+texture_normal = SubResource("GradientTexture1D_w4b65")
+
+[connection signal="pressed" from="Button" to="." method="_on_abil_button_pressed"]

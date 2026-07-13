@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cac8cq2c24d36"]
+
+[ext_resource type="PackedScene" uid="uid://mgurcbotlgj3" path="res://Scenes/Game/player_scene.tscn" id="1_kxksg"]
+[ext_resource type="PackedScene" uid="uid://6e3xyshc0af2" path="res://Scenes/UI/go_to_container_scene.tscn" id="2_m54xq"]
+[ext_resource type="Script" uid="uid://bd6041h6wbqlt" path="res://Scripts/Game/travel_to_stealing_script.gd" id="3_m54xq"]
+
+[node name="Node2D" type="Node2D" unique_id=1773295016]
+
+[node name="Player" parent="." unique_id=241759659 instance=ExtResource("1_kxksg")]
+position = Vector2(540, 1200)
+scale = Vector2(1.75, 1.75)
+
+[node name="HBoxContainer" parent="." unique_id=1463431012 instance=ExtResource("2_m54xq")]
+offset_left = 135.0
+offset_top = 2000.0
+offset_right = 935.0
+offset_bottom = 2264.0
+
+[node name="ToStealingButton" type="Button" parent="." unique_id=761616852]
+offset_left = 220.0
+offset_top = 1673.0
+offset_right = 855.0
+offset_bottom = 1933.0
+theme_override_font_sizes/font_size = 71
+text = "В магазин!
+(тестовая сцена)"
+script = ExtResource("3_m54xq")
+
+[connection signal="pressed" from="ToStealingButton" to="ToStealingButton" method="_on_pressed"]

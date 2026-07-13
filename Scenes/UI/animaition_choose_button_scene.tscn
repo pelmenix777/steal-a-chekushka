@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://biggjj2gjqr86"]
+
+[ext_resource type="Script" uid="uid://dlemk7jan5p18" path="res://Scripts/UI/skin_choose_button_script.gd" id="1_3lcf4"]
+[ext_resource type="Texture2D" uid="uid://bln12ptyj7osc" path="res://Sprites/Game/Player/ScreamAnimSequence/default.png" id="1_67ohb"]
+[ext_resource type="FontFile" uid="uid://cj7iw8cgitall" path="res://Fonts/Shonen/Shonen (Namikus).otf" id="2_3lcf4"]
+[ext_resource type="FontFile" uid="uid://drxjg84outitf" path="res://Fonts/Shonen/Shonen Bold  (Namikus).otf" id="3_g72e5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g72e5"]
+bg_color = Color(0.427493, 0.42749307, 0.42749307, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[node name="SkinChooseButton" type="Panel" unique_id=1872728345]
+custom_minimum_size = Vector2(842.365, 208)
+custom_maximum_size = Vector2(842.365, -1)
+offset_right = 842.365
+offset_bottom = 208.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g72e5")
+script = ExtResource("1_3lcf4")
+
+[node name="IconRect" type="TextureRect" parent="." unique_id=1089991978]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 5.0
+offset_right = 1096.0
+offset_bottom = 1085.0
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_67ohb")
+
+[node name="NameLabel" type="Label" parent="." unique_id=52953791]
+custom_maximum_size = Vector2(621, 211)
+layout_mode = 0
+offset_left = 213.0
+offset_top = -1.0
+offset_right = 834.0
+offset_bottom = 210.0
+theme_override_fonts/font = ExtResource("3_g72e5")
+theme_override_font_sizes/font_size = 70
+text = "крикун"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="." unique_id=787673342]
+layout_mode = 0
+offset_right = 842.365
+offset_bottom = 208.0
+flat = true
+
+[node name="CostLabel" type="Label" parent="." unique_id=1288230537]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 164.0
+offset_right = 507.0
+offset_bottom = 193.0
+theme_override_fonts/font = ExtResource("2_3lcf4")
+theme_override_font_sizes/font_size = 35
+text = "999999999$"
+
+[node name="NeededLevelLabel" type="Label" parent="." unique_id=1909891832]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 164.0
+offset_right = 827.0
+offset_bottom = 193.0
+theme_override_fonts/font = ExtResource("2_3lcf4")
+theme_override_font_sizes/font_size = 35
+text = "999999999$"
+horizontal_alignment = 2
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

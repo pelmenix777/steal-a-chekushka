@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cf6acxhhpsaeh"]
+
+[ext_resource type="Script" uid="uid://6ebiu8ptxowc" path="res://Scripts/Game/Chekushkas/lightning_chekushka_script.gd" id="1_6ruvl"]
+[ext_resource type="Texture2D" uid="uid://dh4d0ss7tkwxx" path="res://Sprites/Game/Chekushkas/lightning_chekushka.png" id="2_s2xuq"]
+
+[node name="Node" type="Node" unique_id=1916451613 node_paths=PackedStringArray("icon")]
+script = ExtResource("1_6ruvl")
+display_name = "Скоростная чекушка"
+usages = 3
+icon = NodePath("TextureRect")
+accent_color = Color(1, 1, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=958832700]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_s2xuq")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b1m88yf5msfer"]
+
+[ext_resource type="Texture2D" uid="uid://dq4x6p5a38qxu" path="res://Sprites/Game/Chekushkas/chekushka.png" id="1_efni0"]
+[ext_resource type="Script" uid="uid://cj6vdkayg4wbe" path="res://Scripts/Game/chekushka_script.gd" id="1_qbabl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 290.9914
+
+[node name="Area2D" type="Area2D" unique_id=2097828278]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_qbabl")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1373355334]
+position = Vector2(-1, 0)
+scale = Vector2(0.3087963, 0.3087963)
+texture = ExtResource("1_efni0")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1224503270]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

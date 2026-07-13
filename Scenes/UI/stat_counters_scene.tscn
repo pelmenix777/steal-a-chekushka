@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bv76s550m3euu"]
+
+[ext_resource type="Script" uid="uid://birmvtdmoerub" path="res://Scripts/UI/counters_updater_script.gd" id="1_83r1v"]
+[ext_resource type="Shader" uid="uid://bnw2iea2eknxp" path="res://Shaders/outline_shader4.gdshader" id="1_borbq"]
+[ext_resource type="Texture2D" uid="uid://by6mht63gymih" path="res://Sprites/UI/coin-2159.svg" id="2_83r1v"]
+[ext_resource type="FontFile" uid="uid://drxjg84outitf" path="res://Fonts/Shonen/Shonen Bold  (Namikus).otf" id="3_l3q43"]
+[ext_resource type="Texture2D" uid="uid://dq4x6p5a38qxu" path="res://Sprites/Game/Chekushkas/chekushka.png" id="4_kt11l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("1_borbq")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 7.0
+shader_parameter/smoothness = 32
+shader_parameter/aa_threshold = 0.10000000405148
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+shader = ExtResource("1_borbq")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 20.0
+shader_parameter/smoothness = 32
+shader_parameter/aa_threshold = 0.1
+
+[node name="Control" type="Control" unique_id=1842584191]
+z_index = 5
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_83r1v")
+
+[node name="CoinSprite" type="Sprite2D" parent="." unique_id=786172011]
+material = SubResource("ShaderMaterial_g4v7s")
+position = Vector2(82.5, 82.5)
+scale = Vector2(0.64453125, 0.64453125)
+texture = ExtResource("2_83r1v")
+
+[node name="CoinLabel" type="Label" parent="." unique_id=2097762821]
+layout_mode = 0
+offset_left = 171.0
+offset_top = 51.0
+offset_right = 1015.0
+offset_bottom = 133.0
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_l3q43")
+theme_override_font_sizes/font_size = 90
+text = "9999999999$"
+
+[node name="ChekushkaLabel" type="Label" parent="." unique_id=438276366]
+layout_mode = 0
+offset_left = 171.0
+offset_top = 227.0
+offset_right = 1015.0
+offset_bottom = 309.0
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_l3q43")
+theme_override_font_sizes/font_size = 90
+text = "99999999999"
+
+[node name="ChekushkaSprite" type="Sprite2D" parent="." unique_id=1403013701]
+material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(82, 253)
+scale = Vector2(0.15277778, 0.15277778)
+texture = ExtResource("4_kt11l")

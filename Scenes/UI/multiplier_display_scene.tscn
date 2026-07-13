@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://cyhx3yiq8wyu0"]
+
+[ext_resource type="Script" uid="uid://bk71244j0ufhq" path="res://Scripts/UI/multiplier_display_script.gd" id="1_8tnsr"]
+[ext_resource type="Shader" uid="uid://djulsqbwvyhcx" path="res://Shaders/outline_shader.gdshader" id="1_kbq1k"]
+[ext_resource type="Texture2D" uid="uid://1ipgycfofd2d" path="res://Sprites/UI/mouse-click-icon.svg" id="2_8tnsr"]
+[ext_resource type="FontFile" uid="uid://cj7iw8cgitall" path="res://Fonts/Shonen/Shonen (Namikus).otf" id="3_syyuw"]
+[ext_resource type="Texture2D" uid="uid://bqrkpn4isk3x4" path="res://Sprites/UI/timer-icon.svg" id="4_qyhvs"]
+[ext_resource type="Texture2D" uid="uid://dn1ov022y1qgh" path="res://Sprites/UI/sleep-one-svgrepo-com.svg" id="6_syyuw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("1_kbq1k")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 2.0
+shader_parameter/smoothness = 32
+shader_parameter/aa_threshold = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+shader = ExtResource("1_kbq1k")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 2.0
+shader_parameter/smoothness = 32
+shader_parameter/aa_threshold = 0.1
+
+[sub_resource type="Shader" id="Shader_qyhvs"]
+code = "shader_type canvas_item;
+
+uniform vec4 outline_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float outline_width : hint_range(0.0, 20.0, 0.5) = 2.0;
+uniform int smoothness : hint_range(8, 64) = 32; // Увеличено для лучшего кругового сэмплирования
+// Настройка мягкости края обводки (сглаживания)
+uniform float aa_threshold : hint_range(0.01, 0.5) = 0.1;
+
+void fragment() {
+    // Безопасный отступ для предотвращения обрезания краев
+    vec2 padding = TEXTURE_PIXEL_SIZE * outline_width * 1.5;
+    vec2 scaled_uv = UV * (1.0 + padding * 2.0) - padding;
+    
+    vec4 current_color = vec4(0.0);
+    if (scaled_uv.x >= 0.0 && scaled_uv.x <= 1.0 && scaled_uv.y >= 0.0 && scaled_uv.y <= 1.0) {
+        current_color = texture(TEXTURE, scaled_uv);
+    }
+    
+    float total_alpha = 0.0;
+    vec2 size = TEXTURE_PIXEL_SIZE * outline_width;
+    
+    // Собираем среднее значение альфы по кругу
+    for (int i = 0; i < smoothness; i++) {
+        float angle = float(i) * (6.2831853 / float(smoothness));
+        vec2 offset = vec2(cos(angle), sin(angle)) * size;
+        vec2 sample_uv = scaled_uv + offset;
+        
+        if (sample_uv.x >= 0.0 && sample_uv.x <= 1.0 && sample_uv.y >= 0.0 && sample_uv.y <= 1.0) {
+            total_alpha += texture(TEXTURE, sample_uv).a;
+        }
+    }
+    
+    // Вычисляем среднюю плотность альфа-канала вокруг пикселя
+    float average_alpha = total_alpha / float(smoothness);
+    
+    // Плавное размытие края шейдера с помощью smoothstep (убирает пиксельные стыки)
+    float outline_mask = smoothstep(0.0, aa_threshold, average_alpha);
+    
+    if (current_color.a < 0.1) {
+        // Применяем сглаженную маску к цвету обводки
+        COLOR = vec4(outline_color.rgb, outline_mask * outline_color.a);
+    } else {
+        // Сглаживаем переход между самой стрелкой и обводкой
+        float blend = smoothstep(0.1, 0.9, current_color.a);
+        COLOR = mix(vec4(outline_color.rgb, outline_mask * outline_color.a), current_color, blend);
+    }
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_57qmd"]
+shader = SubResource("Shader_qyhvs")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 20.0
+shader_parameter/smoothness = 32
+shader_parameter/aa_threshold = 0.1
+
+[node name="HBoxContainer" type="Control" unique_id=1819744154]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 48.0
+offset_top = 16.0
+offset_right = 1047.0
+offset_bottom = 352.0
+script = ExtResource("1_8tnsr")
+
+[node name="ClickIcon" type="TextureRect" parent="." unique_id=2068624827]
+material = SubResource("ShaderMaterial_g4v7s")
+layout_mode = 0
+offset_left = -45.0
+offset_top = -16.0
+offset_right = 64.0
+offset_bottom = 107.0
+size_flags_horizontal = 0
+texture = ExtResource("2_8tnsr")
+
+[node name="ClickMultLabel" type="Label" parent="ClickIcon" unique_id=2112431345]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 18.0
+offset_right = 349.0
+offset_bottom = 124.0
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_syyuw")
+theme_override_font_sizes/font_size = 55
+text = "9999$"
+vertical_alignment = 1
+
+[node name="PassiveIcon" type="TextureRect" parent="." unique_id=744149421]
+material = SubResource("ShaderMaterial_yf5fn")
+custom_minimum_size = Vector2(72.2, 64)
+layout_mode = 0
+offset_left = -26.0
+offset_top = 116.0
+offset_right = 76.0
+offset_bottom = 239.0
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("4_qyhvs")
+
+[node name="PassiveMultLabel" type="Label" parent="PassiveIcon" unique_id=833834905]
+layout_mode = 0
+offset_left = 113.0
+offset_top = 21.0
+offset_right = 529.0
+offset_bottom = 127.0
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_syyuw")
+theme_override_font_sizes/font_size = 55
+text = "99999$/сек"
+vertical_alignment = 1
+
+[node name="OfflineMultLabel" type="Label" parent="." unique_id=1646111773]
+layout_mode = 0
+offset_left = 85.000015
+offset_top = 251.0
+offset_right = 466.0
+offset_bottom = 348.0
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_syyuw")
+theme_override_font_sizes/font_size = 55
+text = "9999$/mин"
+vertical_alignment = 1
+
+[node name="OfflineIcon" type="TextureRect" parent="." unique_id=2094728711]
+material = SubResource("ShaderMaterial_57qmd")
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = -32.0
+offset_top = 245.0
+offset_right = 77.0
+offset_bottom = 368.0
+scale = Vector2(0.145, 0.145)
+size_flags_horizontal = 4
+texture = ExtResource("6_syyuw")

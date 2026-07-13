@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cjlv71xo3cg52"]
+
+[ext_resource type="PackedScene" uid="uid://cf6acxhhpsaeh" path="res://Scenes/Game/Chekushkas/lightning_chekushka_scene.tscn" id="1_janeb"]
+[ext_resource type="PackedScene" uid="uid://dvpd7dk7s1slt" path="res://Scenes/Game/Chekushkas/shield_chekushka_scene.tscn" id="1_migd7"]
+[ext_resource type="PackedScene" uid="uid://ddurchde82pdo" path="res://Scenes/default_chekushka_scene.tscn" id="2_migd7"]
+
+[node name="Node" type="Node" unique_id=1609640036]
+
+[node name="ShieldChekushka" parent="." unique_id=746877368 instance=ExtResource("1_migd7")]
+
+[node name="LightningChekushka" parent="." unique_id=1916451613 instance=ExtResource("1_janeb")]
+
+[node name="DefaultChekushka" parent="." unique_id=945790482 instance=ExtResource("2_migd7")]

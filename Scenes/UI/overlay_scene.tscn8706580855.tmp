@@ -1,0 +1,271 @@
+[gd_scene format=3 uid="uid://cjw4qf3asxkwn"]
+
+[ext_resource type="Script" uid="uid://dspw260hemrgo" path="res://Scripts/UI/MenuOverlays/main_container_script.gd" id="1_wq62h"]
+[ext_resource type="FontFile" uid="uid://drxjg84outitf" path="res://Fonts/Shonen/Shonen Bold  (Namikus).otf" id="1_xq4ns"]
+[ext_resource type="Script" uid="uid://b56dp8yjlv65a" path="res://Scripts/UI/MenuOverlays/shop_overlay_script.gd" id="2_2jdjo"]
+[ext_resource type="FontFile" uid="uid://cj7iw8cgitall" path="res://Fonts/Shonen/Shonen (Namikus).otf" id="2_tjn0j"]
+[ext_resource type="Shader" uid="uid://djulsqbwvyhcx" path="res://Shaders/outline_shader.gdshader" id="4_mfcqp"]
+[ext_resource type="Script" uid="uid://bavyx35uwfvii" path="res://Scripts/UI/MenuOverlays/chekushkas_overlay_script.gd" id="5_2jdjo"]
+[ext_resource type="Texture2D" uid="uid://bvdk8pxqql17f" path="res://Sprites/UI/shopping-icon.svg" id="5_cxcqm"]
+[ext_resource type="Texture2D" uid="uid://gax7bm1ng4sw" path="res://Sprites/UI/bottle-svgrepo-com (1).svg" id="8_1nacp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wayik"]
+corner_radius_top_left = 85
+corner_radius_top_right = 85
+corner_radius_bottom_right = 85
+corner_radius_bottom_left = 85
+corner_detail = 20
+expand_margin_left = 25.0
+expand_margin_top = 40.0
+expand_margin_right = 25.0
+expand_margin_bottom = 25.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.427493, 0.42749307, 0.42749307, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2stqe"]
+bg_color = Color(0.2231029, 0.2231029, 0.22310284, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfcqp"]
+bg_color = Color(0.427493, 0.42749307, 0.42749307, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cxcqm"]
+bg_color = Color(0.24313726, 0.24313726, 0.24313726, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apods"]
+bg_color = Color(0.24313726, 0.24313726, 0.24313726, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("4_mfcqp")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 1.0
+shader_parameter/smoothness = 32
+shader_parameter/aa_threshold = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fiaut"]
+shader = ExtResource("4_mfcqp")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 9.5
+shader_parameter/smoothness = 32
+shader_parameter/aa_threshold = 0.1
+
+[node name="Control" type="Control" unique_id=778274564]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1830738861]
+clip_children = 2
+z_index = 10
+custom_maximum_size = Vector2(889.66, 1210.36)
+clip_contents = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.10562963
+anchor_top = 0.17300001
+anchor_right = 0.89162964
+anchor_bottom = 0.66800004
+offset_top = -0.2000122
+offset_right = 0.42401123
+offset_bottom = 0.79992676
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wayik")
+script = ExtResource("1_wq62h")
+metadata/_edit_use_anchors_ = true
+metadata/current_menu = ""
+
+[node name="ShopContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=126318017]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 29
+script = ExtResource("2_2jdjo")
+
+[node name="TitleLabel" type="Label" parent="ScrollContainer/ShopContainer" unique_id=1056163060]
+layout_mode = 2
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_xq4ns")
+theme_override_font_sizes/font_size = 153
+text = "магазин"
+horizontal_alignment = 1
+
+[node name="MultipliersLabel" type="Label" parent="ScrollContainer/ShopContainer" unique_id=1114956660]
+layout_mode = 2
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_xq4ns")
+theme_override_font_sizes/font_size = 114
+text = "Множители"
+horizontal_alignment = 1
+
+[node name="BuyClickMultButton" type="Button" parent="ScrollContainer/ShopContainer" unique_id=235621012]
+custom_maximum_size = Vector2(845, -1)
+layout_mode = 2
+theme_override_constants/line_spacing = 14
+theme_override_fonts/font = ExtResource("2_tjn0j")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2stqe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mfcqp")
+text = "Купить доход от клика (10$)"
+text_overrun_behavior = 3
+autowrap_mode = 3
+icon_alignment = 2
+
+[node name="BuyPassiveMultButton" type="Button" parent="ScrollContainer/ShopContainer" unique_id=1211125400]
+custom_maximum_size = Vector2(845, -1)
+layout_mode = 2
+theme_override_constants/line_spacing = 14
+theme_override_fonts/font = ExtResource("2_tjn0j")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cxcqm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5fn")
+text = "Купить пассивный
+доход (10$/сек)"
+text_overrun_behavior = 3
+autowrap_mode = 3
+
+[node name="BuyOfflineMultButton" type="Button" parent="ScrollContainer/ShopContainer" unique_id=293819154]
+custom_maximum_size = Vector2(845, -1)
+layout_mode = 2
+theme_override_constants/line_spacing = 14
+theme_override_fonts/font = ExtResource("2_tjn0j")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apods")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5fn")
+text = "Купить оффлайн
+доход (10$/мин)"
+autowrap_mode = 3
+
+[node name="EnergyLabel" type="Label" parent="ScrollContainer/ShopContainer" unique_id=2054919264]
+layout_mode = 2
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_xq4ns")
+theme_override_font_sizes/font_size = 114
+text = "энергия"
+horizontal_alignment = 1
+
+[node name="BuyLimitEnergyButton" type="Button" parent="ScrollContainer/ShopContainer" unique_id=565022312]
+custom_maximum_size = Vector2(845, -1)
+layout_mode = 2
+theme_override_constants/line_spacing = 14
+theme_override_fonts/font = ExtResource("2_tjn0j")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apods")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5fn")
+text = "Купить лимит
+кликов энергии
+(100$/100 КЛИКОВ)"
+autowrap_mode = 3
+autowrap_trim_flags = 64
+
+[node name="ChekushkasContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=985356614]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 29
+script = ExtResource("5_2jdjo")
+
+[node name="Header" type="Label" parent="ScrollContainer/ChekushkasContainer" unique_id=736593752]
+layout_mode = 2
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_xq4ns")
+theme_override_font_sizes/font_size = 153
+text = "чекушки"
+horizontal_alignment = 1
+
+[node name="ShopToggleButton" type="TextureButton" parent="." unique_id=775762945]
+z_index = 5
+material = SubResource("ShaderMaterial_g4v7s")
+layout_mode = 0
+offset_left = 91.0
+offset_top = 1721.0
+offset_right = 214.0
+offset_bottom = 1837.0
+scale = Vector2(1.905, 1.905)
+texture_normal = ExtResource("5_cxcqm")
+
+[node name="ChekushkasToggleButton" type="TextureButton" parent="." unique_id=1167242044]
+z_index = 5
+material = SubResource("ShaderMaterial_fiaut")
+layout_mode = 0
+offset_left = 755.0
+offset_top = 1726.0
+offset_right = 1555.0
+offset_bottom = 2526.0
+scale = Vector2(0.275, 0.275)
+texture_normal = ExtResource("8_1nacp")
+
+[connection signal="pressed" from="ScrollContainer/ShopContainer/BuyClickMultButton" to="ScrollContainer/ShopContainer" method="_on_buy_click_mult_pressed"]
+[connection signal="pressed" from="ScrollContainer/ShopContainer/BuyPassiveMultButton" to="ScrollContainer/ShopContainer" method="_on_buy_passive_mult_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/ShopContainer/BuyOfflineMultButton" to="ScrollContainer/ShopContainer" method="_on_buy_offline_mult_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/ShopContainer/BuyLimitEnergyButton" to="ScrollContainer/ShopContainer" method="_on_buy_limit_energy_button_pressed"]
+[connection signal="pressed" from="ShopToggleButton" to="ScrollContainer/ShopContainer" method="_on_shop_toggle_button_pressed"]
+[connection signal="pressed" from="ChekushkasToggleButton" to="ScrollContainer/ChekushkasContainer" method="_on_chekushkas_toggle_button_pressed"]

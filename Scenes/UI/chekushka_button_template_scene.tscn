@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cwcjic7ysijsx"]
+
+[ext_resource type="FontFile" uid="uid://cj7iw8cgitall" path="res://Fonts/Shonen/Shonen (Namikus).otf" id="1_qgeot"]
+[ext_resource type="Script" uid="uid://biu3451ui2nu0" path="res://Scripts/UI/chekushka_button_template_script.gd" id="2_7a1uy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.427493, 0.42749307, 0.42749307, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2stqe"]
+bg_color = Color(0.2231029, 0.2231029, 0.22310284, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfcqp"]
+bg_color = Color(0.427493, 0.42749307, 0.42749307, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[node name="ChekushkaButtonTemplate" type="Button" unique_id=1568743329]
+custom_minimum_size = Vector2(0, 145)
+custom_maximum_size = Vector2(845, -1)
+offset_right = 845.0
+offset_bottom = 144.0
+theme_override_constants/line_spacing = 14
+theme_override_fonts/font = ExtResource("1_qgeot")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2stqe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mfcqp")
+text_overrun_behavior = 3
+autowrap_mode = 3
+icon_alignment = 2
+script = ExtResource("2_7a1uy")
+
+[node name="ChekushkaName" type="Label" parent="." unique_id=1411146645]
+custom_maximum_size = Vector2(842, -1)
+layout_mode = 0
+offset_left = 1.0
+offset_top = -4.0
+offset_right = 843.0
+offset_bottom = 148.0
+theme_override_fonts/font = ExtResource("1_qgeot")
+theme_override_font_sizes/font_size = 66
+text = "Обычная чекушка"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

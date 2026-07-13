@@ -1,0 +1,265 @@
+[gd_scene format=4 uid="uid://bhbwnhofyx3a1"]
+
+[ext_resource type="PackedScene" uid="uid://ctlkjke7k4fu4" path="res://Scenes/UI/ui_in_stealing_shop_scene.tscn" id="1_c7p0w"]
+[ext_resource type="PackedScene" uid="uid://mgurcbotlgj3" path="res://Scenes/Game/player_scene.tscn" id="2_6j4qo"]
+[ext_resource type="Texture2D" uid="uid://5jqjy72ll0ws" path="res://Sprites/Game/TileSets/shop-shelves-tileset.png" id="3_agswe"]
+[ext_resource type="PackedScene" uid="uid://qcwxxs67bkan" path="res://Scenes/Game/escape_scene.tscn" id="4_6j4qo"]
+[ext_resource type="PackedScene" uid="uid://6tw5705m1vj4" path="res://Scenes/Game/fog_scene.tscn" id="5_qn77l"]
+[ext_resource type="PackedScene" uid="uid://b1m88yf5msfer" path="res://Scenes/Game/chekushka_scene.tscn" id="6_v8aej"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qn77l"]
+vertices = PackedVector2Array(-790.9219, -2775, -790.9219, -11.796875, -959.5625, -989.0781, -959.5625, -1797.7188, 17.71875, -11.796875, 2524.1016, 2393.6172, -4820.617, 2421.3828, 2331.6484, -3967.5938, 17.71875, -2775, -4724.383, -4133.25, -3722.7578, -1797.7188, -3722.7578, -989.0781)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 1), PackedInt32Array(7, 5, 4, 8), PackedInt32Array(9, 7, 8, 0), PackedInt32Array(9, 0, 3, 10), PackedInt32Array(6, 9, 10, 11), PackedInt32Array(1, 6, 11, 2)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4882, -4297, -4983, 2582, 2689, 2553, 2487, -4124)])
+agent_radius = 160.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ubfg3"]
+vertices = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_mds4k"]
+vertices = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)])
+agent_radius = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qn77l"]
+texture = ExtResource("3_agswe")
+texture_region_size = Vector2i(64, 64)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+4:5/0 = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+5:5/0 = 0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+6:5/0 = 0
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+7:5/0 = 0
+7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+4:6/0 = 0
+4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+4:7/0 = 0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+5:7/0 = 0
+5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+6:7/0 = 0
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+7:7/0 = 0
+7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+7:3/0 = 0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mds4k")
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ubfg3")
+
+[sub_resource type="TileSet" id="TileSet_v8aej"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 7
+navigation_layer_0/layers = 5
+sources/0 = SubResource("TileSetAtlasSource_qn77l")
+
+[node name="Node2D" type="Node2D" unique_id=1278352375]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=485424283]
+position = Vector2(-835, 2615)
+navigation_polygon = SubResource("NavigationPolygon_qn77l")
+navigation_layers = 5
+
+[node name="CanvasLayer" parent="NavigationRegion2D" unique_id=1417110745 instance=ExtResource("1_c7p0w")]
+
+[node name="Player" parent="NavigationRegion2D" unique_id=241759659 instance=ExtResource("2_6j4qo")]
+position = Vector2(1346, -1453)
+
+[node name="Camera" type="Camera2D" parent="NavigationRegion2D/Player" unique_id=2116790717]
+zoom = Vector2(0.63, 0.63)
+
+[node name="ShelvesTileLayer" type="TileMapLayer" parent="NavigationRegion2D" unique_id=2144284819]
+texture_filter = 1
+position = Vector2(835, -2615)
+scale = Vector2(7.635, 7.635)
+tile_map_data = PackedByteArray("AAD9/wEAAAACAAUAAAD9/wIAAAADAAUAAAD9/wMAAAAAAAUAAAD9/wQAAAADAAcAAAD9/wAAAAACAAYAAAD7/wIAAAAHAAYAAAD6/wIAAAACAAAAAAD5/wIAAAADAAAAAAD4/wIAAAAAAAAAAAD3/wIAAAAFAAcAAAA=")
+tile_set = SubResource("TileSet_v8aej")
+
+[node name="Area2D" parent="NavigationRegion2D" unique_id=102573209 instance=ExtResource("4_6j4qo")]
+position = Vector2(834, -1991)
+
+[node name="Fog" parent="NavigationRegion2D" unique_id=656632408 instance=ExtResource("5_qn77l")]
+position = Vector2(-4074, -591)
+
+[node name="Fog2" parent="NavigationRegion2D" unique_id=1909260841 instance=ExtResource("5_qn77l")]
+position = Vector2(-179, -3528)
+
+[node name="Area2D2" parent="NavigationRegion2D" unique_id=2097828278 instance=ExtResource("6_v8aej")]
+position = Vector2(-1039, -940)
+
+[node name="Area2D3" parent="NavigationRegion2D" unique_id=184503891 instance=ExtResource("6_v8aej")]

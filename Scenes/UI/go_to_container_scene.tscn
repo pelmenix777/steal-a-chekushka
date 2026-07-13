@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://6e3xyshc0af2"]
+
+[ext_resource type="Script" uid="uid://dbhhgjmllx2nc" path="res://Scripts/UI/go_to_container_script.gd" id="1_2p1c3"]
+[ext_resource type="Texture2D" uid="uid://by6mht63gymih" path="res://Sprites/UI/coin-2159.svg" id="1_gq5oh"]
+
+[node name="HBoxContainer" type="HBoxContainer" unique_id=1463431012]
+offset_right = 686.0
+offset_bottom = 224.0
+alignment = 1
+script = ExtResource("1_2p1c3")
+
+[node name="GoToClickerButton" type="Button" parent="." unique_id=1366639375]
+layout_mode = 2
+icon = ExtResource("1_gq5oh")
+
+[node name="GoToStealingButton" type="Button" parent="." unique_id=278326053]
+layout_mode = 2
+icon = ExtResource("1_gq5oh")
+
+[node name="Travel" type="Button" parent="." unique_id=16557719]
+layout_mode = 2
+icon = ExtResource("1_gq5oh")
+
+[connection signal="pressed" from="GoToClickerButton" to="." method="_on_clicker_button_pressed"]
+[connection signal="pressed" from="GoToStealingButton" to="." method="_on_stealing_button_pressed"]

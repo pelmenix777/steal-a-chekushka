@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ddurchde82pdo"]
+
+[ext_resource type="Script" uid="uid://cmyoy8g6du33h" path="res://Scripts/Game/default_chekushka_script.gd" id="1_ltq68"]
+
+[node name="Node" type="Node" unique_id=945790482]
+script = ExtResource("1_ltq68")

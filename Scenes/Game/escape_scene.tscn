@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://qcwxxs67bkan"]
+
+[ext_resource type="Script" uid="uid://crm2846ndvblw" path="res://Scripts/Game/escape_script.gd" id="1_jg34e"]
+[ext_resource type="Shader" uid="uid://ce6p4rgnm4obg" path="res://Shaders/glow_shader.gdshader" id="1_wayik"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wayik"]
+shader = ExtResource("1_wayik")
+shader_parameter/rect_color = Color(1, 1, 1, 1)
+shader_parameter/glow_color = Color(1, 1, 1, 1)
+shader_parameter/glow_padding = 0.1
+shader_parameter/glow_intensity = 4.0
+shader_parameter/glow_strength = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(1000, 1000)
+
+[node name="Area2D" type="Area2D" unique_id=102573209]
+z_index = -1
+material = SubResource("ShaderMaterial_wayik")
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_jg34e")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=413024763]
+offset_right = 1000.0
+offset_bottom = 1000.0
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1387973533]
+position = Vector2(500, 500)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[connection signal="body_entered" from="." to="." method="_on_escape_entered"]
+[connection signal="body_exited" from="." to="." method="_on_escape_exited"]
